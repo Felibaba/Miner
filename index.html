@@ -16,24 +16,10 @@ body{
  padding:18px;
 }
 
-.container{
- max-width:850px;
- margin:20px auto;
-}
-
+.container{max-width:850px;margin:20px auto}
 .header{margin-bottom:25px}
-
-.logo{
- color:#d4af37;
- font-size:25px;
- font-weight:bold;
-}
-
-.subtitle{
- color:#888;
- font-size:13px;
- margin-top:8px;
-}
+.logo{color:#d4af37;font-size:25px;font-weight:bold}
+.subtitle{color:#888;font-size:13px;margin-top:8px}
 
 .card{
  background:#111;
@@ -43,11 +29,7 @@ body{
  margin-bottom:18px;
 }
 
-h3{
- color:#d4af37;
- margin-bottom:15px;
- font-size:16px;
-}
+h3{color:#d4af37;margin-bottom:15px;font-size:16px}
 
 label{
  display:block;
@@ -67,9 +49,7 @@ input,select{
  font-size:14px;
 }
 
-input:focus,select:focus{
- border-color:#d4af37;
-}
+input:focus,select:focus{border-color:#d4af37}
 
 .grid{
  display:grid;
@@ -92,15 +72,8 @@ button{
  margin-top:20px;
 }
 
-.secondary{
- background:#242424;
- color:#d4af37;
-}
-
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
+.secondary{background:#242424;color:#d4af37}
+button:disabled{opacity:.5;cursor:not-allowed}
 
 .stats{
  display:grid;
@@ -121,10 +94,7 @@ button:disabled{
  font-size:22px;
 }
 
-.stat span{
- color:#888;
- font-size:11px;
-}
+.stat span{color:#888;font-size:11px}
 
 #status{
  color:#aaa;
@@ -154,9 +124,7 @@ button:disabled{
  padding:15px 0;
 }
 
-.result strong{
- font-size:14px;
-}
+.result strong{font-size:14px}
 
 .result small{
  display:block;
@@ -165,9 +133,7 @@ button:disabled{
  overflow-wrap:anywhere;
 }
 
-.email{
- color:#d4af37!important;
-}
+.email{color:#d4af37!important}
 
 .email-row{
  display:flex;
@@ -211,11 +177,9 @@ button:disabled{
 <div class="header">
  <div class="logo">POSTIRA / LEAD MINER</div>
  <div class="subtitle">
- Find businesses and discover their publicly listed contact emails.
+ Find unique businesses and discover their publicly listed contact emails.
  </div>
 </div>
-
-<!-- CONNECTION -->
 
 <div class="card">
 <h3>01. Apify Connection</h3>
@@ -225,12 +189,10 @@ button:disabled{
 placeholder="Paste your Apify token here">
 
 <p class="note">
-Your token is used to access Apify. Do not publish this
-frontend-only version with your private token.
+Your token is used to access Apify. For production,
+move it to a secure backend instead of exposing it in frontend code.
 </p>
 </div>
-
-<!-- SEARCH -->
 
 <div class="card">
 <h3>02. Find Business Prospects</h3>
@@ -261,21 +223,16 @@ frontend-only version with your private token.
  </div>
 </div>
 
-<label>Number of Businesses</label>
+<label>Number of Unique Businesses</label>
 <input type="number" id="limit" value="20" min="1" max="100">
 
 <button class="primary" id="startBtn" onclick="findLeads()">
  FIND BUSINESS EMAILS
 </button>
 
-<div class="progress">
- <div id="bar"></div>
-</div>
-
+<div class="progress"><div id="bar"></div></div>
 <div id="status">Ready to find prospects.</div>
 </div>
-
-<!-- STATISTICS -->
 
 <div class="card">
 <h3>03. Lead Statistics</h3>
@@ -283,14 +240,12 @@ frontend-only version with your private token.
 <div class="stats">
  <div class="stat">
   <strong id="businessCount">0</strong>
-  <span>Businesses</span>
+  <span>Unique Businesses</span>
  </div>
-
  <div class="stat">
   <strong id="emailCount">0</strong>
   <span>Unique Emails</span>
  </div>
-
  <div class="stat">
   <strong id="websiteCount">0</strong>
   <span>Websites</span>
@@ -298,19 +253,12 @@ frontend-only version with your private token.
 </div>
 </div>
 
-<!-- RESULTS -->
-
 <div class="card">
 <h3>04. Extracted Leads</h3>
 
 <div class="actions">
- <button class="secondary" onclick="copyEmails()">
- COPY ALL EMAILS
- </button>
-
- <button class="secondary" onclick="downloadCSV()">
- DOWNLOAD CSV
- </button>
+ <button class="secondary" onclick="copyEmails()">COPY ALL EMAILS</button>
+ <button class="secondary" onclick="downloadCSV()">DOWNLOAD CSV</button>
 </div>
 
 <div id="results" style="margin-top:15px">
@@ -324,22 +272,18 @@ frontend-only version with your private token.
 
 let leads = [];
 
-// Common email domain endings.
-// The suffix must end at a real boundary, not continue
-// into another word such as ".comget".
+const PERSONAL_DOMAINS = new Set([
+ "gmail.com","yahoo.com","outlook.com",
+ "hotmail.com","icloud.com","aol.com",
+ "live.com","protonmail.com","proton.me",
+ "yandex.com","mail.com"
+]);
 
-const TLD =
-"com|org|net|edu|gov|mil|int|biz|info|co|io|ai|app|dev|me|us|uk|ca|au|ng|za|in|de|fr|jp|br|nz|eu|xyz|online|store|site|tech|agency|email|services|solutions|company|pro|tv|gg|ly|fm|ie|es|it|nl|be|ch|se|no|dk|fi|pl|ru|cn|sg|my|ph|ke|gh|mx|ar|cl|ae|sa|il|tr|gr|pt|at|cz|ro|hu|sk|ua|id|th|vn|pk|bd|lk|eg|ma|tz|ug|rw|sn|cm|bw|mu|zm|zw";
+const EMAIL_REGEX =
+ /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z]{2,})+/g;
 
-const EMAIL_REGEX = new RegExp(
- "(^|[^a-zA-Z0-9._%+-])" +
- "([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@" +
- "[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?" +
- "(?:\\.(?:" + TLD + "))" +
- "(?:\\.(?:uk|au|nz|za|ng|in|br|mx|jp|cn|sg|my|ph|ke|gh))?" +
- ")(?=$|[^a-zA-Z0-9-])",
- "gi"
-);
+
+// EXTRACT EMAILS
 
 function extractEmails(data){
 
@@ -351,22 +295,22 @@ function extractEmails(data){
 
   if(typeof value === "string"){
 
-   let match;
+   const matches = value.match(EMAIL_REGEX) || [];
 
-   while((match = EMAIL_REGEX.exec(value)) !== null){
+   matches.forEach(email=>{
 
-    const email = match[2].toLowerCase();
+    email = email.toLowerCase().trim();
 
     if(
      email.length <= 254 &&
-     !/\.\./.test(email) &&
-     !found.has(email)
+     !email.includes("..") &&
+     !email.startsWith(".") &&
+     !email.includes("example.com")
     ){
      found.add(email);
     }
-   }
 
-   EMAIL_REGEX.lastIndex = 0;
+   });
 
   }else if(Array.isArray(value)){
 
@@ -384,16 +328,220 @@ function extractEmails(data){
  return [...found];
 }
 
-// UPDATE STATUS
 
-function setStatus(message, progress){
+// WEBSITE DOMAIN
 
- document.getElementById("status").textContent = message;
- document.getElementById("bar").style.width = progress + "%";
+function getHost(url){
 
+ if(!url) return "";
+
+ try{
+
+  const fixed = /^https?:\/\//i.test(url)
+   ? url
+   : "https://" + url;
+
+  return new URL(fixed).hostname
+   .toLowerCase()
+   .replace(/^www\./,"")
+   .replace(/^m\./,"");
+
+ }catch{
+  return "";
+ }
 }
 
-// APIFY REQUEST
+
+// DOMAIN NORMALIZATION
+
+function getDomainStem(domain){
+
+ return domain
+  .toLowerCase()
+  .replace(/^www\./,"")
+  .replace(/\.(com|org|net|co|io|ai|biz|info|us|uk|ca|au|ng|za|edu|gov|app|dev|site|online|store|agency|services|solutions|tech|me|tv|gg|ly|fm|de|fr|jp|br|nz|eu)$/i,"")
+  .replace(/[^a-z0-9]/g,"");
+}
+
+function sameDomain(a,b){
+
+ if(!a || !b) return false;
+
+ if(a === b) return true;
+
+ const shared = [
+  "gmail.com","yahoo.com","outlook.com",
+  "hotmail.com","icloud.com","aol.com",
+  "facebook.com","instagram.com",
+  "square.site","wixsite.com",
+  "wordpress.com","linktr.ee"
+ ];
+
+ if(shared.includes(a) || shared.includes(b)){
+  return false;
+ }
+
+ const aa = getDomainStem(a);
+ const bb = getDomainStem(b);
+
+ return (
+  aa.length >= 9 &&
+  bb.length >= 9 &&
+  (aa.includes(bb) || bb.includes(aa))
+ );
+}
+
+
+// BRAND NORMALIZATION
+
+function normalizeBrand(name){
+
+ return String(name || "")
+  .toLowerCase()
+  .replace(/\s*[-–—|,:]\s*.*/g,"")
+  .replace(/\b(location|branch|store number)\s*\d*/gi,"")
+  .replace(/\b(incorporated|corporation|limited|llc|ltd|inc|corp)\b/g,"")
+  .replace(/[^a-z0-9]/g,"")
+  .trim();
+}
+
+function sameBrandName(a,b){
+
+ if(!a || !b) return false;
+
+ if(a === b) return true;
+
+ return (
+  Math.min(a.length,b.length) >= 9 &&
+  (a.includes(b) || b.includes(a))
+ );
+}
+
+
+// BUSINESS INFORMATION
+
+function getBusinessName(business){
+
+ return (
+  business.title ||
+  business.name ||
+  business.businessName ||
+  business.companyName ||
+  "Unknown Business"
+ );
+}
+
+function getWebsite(business){
+
+ return (
+  business.website ||
+  business.websiteUrl ||
+  business.url ||
+  ""
+ );
+}
+
+function getBusinessIdentity(business){
+
+ const name = getBusinessName(business);
+ const website = getWebsite(business);
+
+ return {
+  name,
+  website,
+  websiteDomain:getHost(website),
+  brandName:normalizeBrand(name)
+ };
+}
+
+
+// COMPARE BUSINESSES
+
+function isSameBusiness(a,b){
+
+ if(sameBrandName(a.brandName,b.brandName)){
+  return true;
+ }
+
+ if(
+  a.websiteDomain &&
+  b.websiteDomain &&
+  sameDomain(a.websiteDomain,b.websiteDomain)
+ ){
+  return true;
+ }
+
+ return false;
+}
+
+
+// EMAIL SELECTION
+
+function emailScore(email,website){
+
+ const parts = email.split("@");
+ const local = parts[0].toLowerCase();
+ const domain = parts[1].toLowerCase();
+
+ let score = 0;
+
+ const preferred = [
+  "info","contact","hello","office",
+  "admin","business","marketing",
+  "owner","manager"
+ ];
+
+ const acceptable = [
+  "sales","booking","bookings",
+  "enquiries","inquiries"
+ ];
+
+ if(preferred.includes(local)) score += 6;
+ if(acceptable.includes(local)) score += 4;
+
+ if(
+  local.includes("noreply") ||
+  local.includes("no-reply") ||
+  local.includes("donotreply")
+ ) score -= 20;
+
+ const websiteDomain = getHost(website);
+
+ if(websiteDomain && domain === websiteDomain){
+  score += 12;
+ }
+
+ if(PERSONAL_DOMAINS.has(domain)){
+  score -= 3;
+ }
+
+ if(local.length > 25 || /^\d+$/.test(local)){
+  score -= 3;
+ }
+
+ return score;
+}
+
+function chooseBestEmail(emails,website){
+
+ if(!emails.length) return "";
+
+ return [...emails].sort(
+  (a,b)=>emailScore(b,website)-emailScore(a,website)
+ )[0];
+}
+
+
+// STATUS
+
+function setStatus(message,progress){
+
+ document.getElementById("status").textContent = message;
+ document.getElementById("bar").style.width = progress+"%";
+}
+
+
+// APIFY
 
 async function apifyRequest(token,input){
 
@@ -403,7 +551,7 @@ async function apifyRequest(token,input){
    method:"POST",
    headers:{
     "Content-Type":"application/json",
-    "Authorization":"Bearer " + token
+    "Authorization":"Bearer "+token
    },
    body:JSON.stringify(input)
   }
@@ -414,20 +562,21 @@ async function apifyRequest(token,input){
   const error = await response.text();
 
   throw new Error(
-   "Apify HTTP " + response.status + ": " + error.slice(0,500)
+   "Apify HTTP "+response.status+": "+error.slice(0,400)
   );
  }
 
  const data = await response.json();
 
  if(!Array.isArray(data)){
-  throw new Error("Unexpected Apify response format.");
+  throw new Error("Unexpected Apify response.");
  }
 
  return data;
 }
 
-// SEARCH FOR LEADS
+
+// MAIN SEARCH
 
 async function findLeads(){
 
@@ -441,7 +590,7 @@ async function findLeads(){
   return;
  }
 
- if(!Number.isInteger(limit) || limit < 1 || limit > 100){
+ if(!Number.isInteger(limit) || limit<1 || limit>100){
   alert("Enter a number between 1 and 100.");
   return;
  }
@@ -457,7 +606,9 @@ async function findLeads(){
 
  try{
 
-  setStatus("Connecting to Apify and finding businesses...",15);
+  setStatus("Connecting to Apify...",10);
+
+  const fetchLimit = Math.min(limit*5,500);
 
   const businesses = await apifyRequest(token,{
 
@@ -465,7 +616,7 @@ async function findLeads(){
 
    locationQuery:location,
 
-   maxCrawledPlacesPerSearch:limit,
+   maxCrawledPlacesPerSearch:fetchLimit,
 
    language:"en",
 
@@ -474,72 +625,85 @@ async function findLeads(){
   });
 
   if(!businesses.length){
-   throw new Error("No businesses found. Try another location or category.");
+   throw new Error("No businesses found.");
   }
 
-  setStatus("Cleaning and organizing business contacts...",75);
+  setStatus("Removing duplicate brands...",65);
 
-  const grouped = new Map();
+  const uniqueBusinesses = [];
 
   for(const business of businesses){
 
+   const identity = getBusinessIdentity(business);
    const emails = extractEmails(business);
 
-   const website =
-    business.website ||
-    business.websiteUrl ||
-    "";
+   if(!emails.length) continue;
 
-   const name =
-    business.title ||
-    business.name ||
-    business.businessName ||
-    "Unknown Business";
+   const existing = uniqueBusinesses.find(item=>
+    isSameBusiness(item.identity,identity)
+   );
 
-   // Use a unique business identifier where available.
-   const key = (
-    business.placeId ||
-    business.cid ||
-    website ||
-    name + "|" + (business.address || "")
-   ).toLowerCase();
+   if(existing){
 
-   if(!grouped.has(key)){
-
-    grouped.set(key,{
-     name:name,
-     website:website,
-     emails:new Set()
+    emails.forEach(email=>{
+     if(!existing.allEmails.includes(email)){
+      existing.allEmails.push(email);
+     }
     });
 
+    if(!existing.website && identity.website){
+     existing.website = identity.website;
+     existing.identity.websiteDomain = identity.websiteDomain;
+    }
+
+    continue;
    }
 
-   const item = grouped.get(key);
-
-   emails.forEach(email => item.emails.add(email));
-
-   if(!item.website && website){
-    item.website = website;
-   }
+   uniqueBusinesses.push({
+    identity,
+    name:identity.name,
+    website:identity.website,
+    allEmails:[...emails]
+   });
   }
 
-  leads = [...grouped.values()].map(item => ({
-   name:item.name,
-   website:item.website,
-   emails:[...item.emails]
-  }));
+  setStatus("Selecting one email per brand...",85);
 
-  // Keep businesses with publicly extracted emails.
-  leads = leads.filter(item => item.emails.length > 0);
+  leads = uniqueBusinesses.map(item=>{
 
-  setStatus("Search completed successfully!",100);
+   const bestEmail = chooseBestEmail(
+    item.allEmails,
+    item.website
+   );
+
+   return {
+    name:item.name,
+    website:item.website,
+    emails:bestEmail ? [bestEmail] : []
+   };
+
+  }).filter(item=>item.emails.length>0)
+    .slice(0,limit);
 
   renderLeads();
   updateStats();
 
-  if(!leads.length){
+  if(leads.length < limit){
+
    setStatus(
-    "Businesses were found, but no valid-looking email addresses were extracted. Try another category.",
+    "Found "+leads.length+
+    " unique businesses with emails out of "+
+    businesses.length+
+    " scraped records. Try another location or category.",
+    100
+   );
+
+  }else{
+
+   setStatus(
+    "Success! Found "+leads.length+
+    " unique businesses from "+businesses.length+
+    " scraped records.",
     100
    );
   }
@@ -547,8 +711,7 @@ async function findLeads(){
  }catch(error){
 
   console.error(error);
-
-  setStatus("ERROR: " + error.message,0);
+  setStatus("ERROR: "+error.message,0);
 
  }finally{
 
@@ -558,30 +721,27 @@ async function findLeads(){
  }
 }
 
-// UPDATE STATISTICS
+
+// STATISTICS
 
 function updateStats(){
-
- const allEmails = new Set(
-  leads.flatMap(item => item.emails)
- );
 
  document.getElementById("businessCount").textContent =
   leads.length;
 
  document.getElementById("emailCount").textContent =
-  allEmails.size;
+  new Set(leads.flatMap(item=>item.emails)).size;
 
  document.getElementById("websiteCount").textContent =
-  leads.filter(item => item.website).length;
-
+  leads.filter(item=>item.website).length;
 }
 
-// DISPLAY RESULTS
+
+// HTML SAFETY
 
 function escapeHTML(value){
 
- return String(value).replace(/[&<>"']/g, c => ({
+ return String(value).replace(/[&<>"']/g,c=>({
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
@@ -590,6 +750,9 @@ function escapeHTML(value){
  }[c]));
 
 }
+
+
+// DISPLAY
 
 function renderLeads(){
 
@@ -609,13 +772,17 @@ function renderLeads(){
 
    <strong>${escapeHTML(lead.name)}</strong>
 
-   <small>${escapeHTML(lead.website || "No website listed")}</small>
+   <small>
+    ${escapeHTML(lead.website || "No website listed")}
+   </small>
 
    ${lead.emails.map((email,emailIndex)=>`
 
     <div class="email-row">
 
-     <small class="email">${escapeHTML(email)}</small>
+     <small class="email">
+      ${escapeHTML(email)}
+     </small>
 
      <button class="secondary copy-one"
       onclick="copyOne(${index},${emailIndex})">
@@ -629,10 +796,10 @@ function renderLeads(){
   </div>
 
  `).join("");
-
 }
 
-// COPY ONE EMAIL
+
+// COPY ONE
 
 async function copyOne(index,emailIndex){
 
@@ -643,19 +810,20 @@ async function copyOne(index,emailIndex){
  try{
   await navigator.clipboard.writeText(email);
   alert("Email copied!");
- }catch(e){
+ }catch{
   alert("Clipboard unavailable.");
  }
 
 }
 
-// COPY ALL EMAILS
+
+// COPY ALL
 
 async function copyEmails(){
 
- const emails = [...new Set(
-  leads.flatMap(item => item.emails)
- )];
+ const emails = [
+  ...new Set(leads.flatMap(item=>item.emails))
+ ];
 
  if(!emails.length){
   alert("No emails available.");
@@ -665,16 +833,14 @@ async function copyEmails(){
  try{
 
   await navigator.clipboard.writeText(emails.join("\n"));
+  alert(emails.length+" emails copied!");
 
-  alert(emails.length + " unique emails copied!");
-
- }catch(e){
-
-  alert("Clipboard unavailable. Try downloading CSV.");
-
+ }catch{
+  alert("Clipboard unavailable.");
  }
 
 }
+
 
 // DOWNLOAD CSV
 
@@ -686,37 +852,37 @@ function downloadCSV(){
  }
 
  const rows = [
-  ["Business Name","Website","Emails"]
+  ["Business Name","Website","Email"]
  ];
 
  leads.forEach(item=>{
-
   rows.push([
    item.name,
    item.website,
-   item.emails.join("; ")
+   item.emails[0] || ""
   ]);
-
  });
 
  const csv = rows.map(row=>
   row.map(value=>
-   '"' + String(value).replace(/"/g,'""') + '"'
+   '"'+String(value).replace(/"/g,'""')+'"'
   ).join(",")
  ).join("\n");
 
  const blob = new Blob(
-  ["\uFEFF" + csv],
+  ["\uFEFF"+csv],
   {type:"text/csv;charset=utf-8"}
  );
 
  const url = URL.createObjectURL(blob);
-
  const a = document.createElement("a");
 
  a.href = url;
- a.download = "postira-leads.csv";
+ a.download = "postira-unique-business-leads.csv";
+
+ document.body.appendChild(a);
  a.click();
+ a.remove();
 
  URL.revokeObjectURL(url);
 
