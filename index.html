@@ -1,1006 +1,348 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Postira Lead Finder</title>
-
+<meta name="theme-color" content="#080808">
+<title>Buyer Psychology Lead Miner</title>
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: #080808;
-    color: #f5f5f5;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-}
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 25px 16px;
-}
-
-header {
-    margin-bottom: 30px;
-}
-
-.logo {
-    color: #e5b93f;
-    font-size: 27px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: white;
-}
-
-.subtitle {
-    color: #888;
-    margin-top: 8px;
-    font-size: 13px;
-}
-
-.panel {
-    background: #111;
-    border: 1px solid #292929;
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-h2 {
-    font-size: 17px;
-    margin-bottom: 18px;
-}
-
-label {
-    display: block;
-    color: #aaa;
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-
-input, select {
-    width: 100%;
-    background: #080808;
-    border: 1px solid #333;
-    border-radius: 9px;
-    padding: 14px;
-    color: white;
-    outline: none;
-    margin-bottom: 17px;
-    font-size: 14px;
-}
-
-input:focus, select:focus {
-    border-color: #e5b93f;
-}
-
-button {
-    border: none;
-    border-radius: 9px;
-    padding: 13px 17px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 13px;
-    transition: .2s;
-}
-
-button:hover {
-    transform: translateY(-2px);
-    opacity: .9;
-}
-
-.primary {
-    background: #e5b93f;
-    color: #080808;
-    width: 100%;
-    padding: 16px;
-    font-size: 15px;
-}
-
-.secondary {
-    background: #222;
-    color: #e5b93f;
-    border: 1px solid #444;
-}
-
-.danger {
-    background: #351515;
-    color: #ff7777;
-    border: 1px solid #653030;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.stat {
-    background: #111;
-    border: 1px solid #292929;
-    border-radius: 12px;
-    padding: 17px 12px;
-}
-
-.stat-number {
-    color: #e5b93f;
-    font-size: 25px;
-    font-weight: bold;
-}
-
-.stat-label {
-    color: #888;
-    font-size: 11px;
-    margin-top: 7px;
-}
-
-.status {
-    color: #aaa;
-    font-size: 13px;
-    margin-top: 15px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-}
-
-.progress {
-    width: 100%;
-    height: 5px;
-    background: #292929;
-    border-radius: 10px;
-    margin-top: 15px;
-    overflow: hidden;
-    display: none;
-}
-
-.progress-bar {
-    width: 40%;
-    height: 100%;
-    background: #e5b93f;
-    animation: loading 1.3s infinite ease-in-out;
-}
-
-@keyframes loading {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(260%); }
-}
-
-.lead {
-    background: #0b0b0b;
-    border: 1px solid #292929;
-    padding: 16px;
-    border-radius: 11px;
-    margin-top: 12px;
-}
-
-.lead h3 {
-    color: #e5b93f;
-    font-size: 15px;
-    margin-bottom: 10px;
-}
-
-.lead p {
-    font-size: 12px;
-    color: #aaa;
-    margin: 6px 0;
-    overflow-wrap: anywhere;
-}
-
-.lead a {
-    color: #e5b93f;
-    text-decoration: none;
-}
-
-.lead-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 12px;
-}
-
-.empty {
-    text-align: center;
-    padding: 35px 10px;
-    color: #777;
-    font-size: 13px;
-}
-
-.toolbar {
-    display: flex;
-    gap: 9px;
-    flex-wrap: wrap;
-    margin-bottom: 15px;
-}
-
-.toolbar button {
-    flex: 1;
-    min-width: 120px;
-}
-
-.warning {
-    color: #d6b75c;
-    font-size: 11px;
-    line-height: 1.6;
-    margin-top: 12px;
-}
-
-@media(max-width:650px) {
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .container {
-        padding: 20px 12px;
-    }
-
-    .panel {
-        padding: 16px;
-    }
-}
+:root{--bg:#080808;--panel:#111;--panel2:#0b0b0b;--gold:#e5b93f;--muted:#929292;--line:#292929;--green:#5bd69a;--red:#ff7777}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#f5f5f5;font-family:Arial,sans-serif;min-height:100vh}
+.container{max-width:1180px;margin:auto;padding:25px 16px 50px}
+header{margin-bottom:24px}.logo{font-size:25px;font-weight:900;letter-spacing:.5px;color:var(--gold)}.logo span{color:#fff}
+.subtitle{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
+.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:18px}
+h2{font-size:17px;margin-bottom:15px}h3{font-size:15px}
+label{display:block;color:#aaa;font-size:12px;margin-bottom:7px}
+input,select{width:100%;background:#080808;border:1px solid #383838;border-radius:9px;padding:13px;color:#fff;outline:none;margin-bottom:15px;font-size:14px}
+input:focus,select:focus{border-color:var(--gold)}
+button{border:0;border-radius:9px;padding:12px 15px;cursor:pointer;font-weight:bold;font-size:12px;transition:.18s}
+button:hover{transform:translateY(-1px);opacity:.92}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:var(--gold);color:#080808;width:100%;padding:15px;font-size:14px}
+.secondary{background:#222;color:var(--gold);border:1px solid #444}
+.danger{background:#351515;color:#ff8888;border:1px solid #653030}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0}
+.stat{padding:15px 12px;margin:0}.number{color:var(--gold);font-size:24px;font-weight:bold}.stat-label{color:#888;font-size:11px;margin-top:6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar button{flex:1;min-width:130px}
+.status{font-size:12px;color:#bbb;line-height:1.6;white-space:pre-wrap;margin-top:12px}
+.progress{height:5px;background:#292929;border-radius:10px;overflow:hidden;margin-top:13px;display:none}.bar{height:100%;width:38%;background:var(--gold);animation:move 1.2s infinite ease-in-out}
+@keyframes move{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+.note{font-size:11px;line-height:1.6;color:#c5a94f;margin-top:10px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.pill{font-size:11px;color:#ddd;border:1px solid #444;background:#191919;border-radius:30px;padding:7px 10px}
+.pill b{color:var(--gold);margin-right:4px}
+.lead{background:#0b0b0b;border:1px solid #292929;border-radius:11px;padding:15px;margin-top:11px}
+.lead-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.lead h3{color:var(--gold);margin-bottom:8px;overflow-wrap:anywhere}
+.lead p{font-size:12px;color:#aaa;margin:5px 0;overflow-wrap:anywhere;line-height:1.5}.lead a{color:var(--gold);text-decoration:none}
+.score{font-size:10px;border:1px solid #5b4b20;color:var(--gold);padding:5px 8px;border-radius:20px;white-space:nowrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.actions button{padding:9px 11px}
+.empty{text-align:center;color:#777;padding:28px 8px;font-size:13px}
+.small{font-size:11px;color:#888;line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.tab{background:#1d1d1d;color:#bbb;border:1px solid #383838}.tab.active{background:#332a12;color:var(--gold);border-color:#80651d}
+.hidden{display:none!important}
+@media(max-width:650px){.grid2{grid-template-columns:1fr;gap:0}.stats{grid-template-columns:repeat(2,1fr)}.container{padding:18px 11px 35px}.panel{padding:15px}.logo{font-size:22px}}
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
 <header>
-    <div class="logo">POSTIRA<span> LEADS</span></div>
-    <p class="subtitle">Find business prospects. Save them. Never collect the same lead twice.</p>
+ <div class="logo">BUYER PSYCHOLOGY <span>LEAD MINER</span></div>
+ <p class="subtitle">Find relevant US businesses and service professionals for <b>The Psychology of Getting People to Buy</b>. Collect public business contact emails, qualify prospects, save them and avoid duplicates.</p>
 </header>
 
-<div class="panel">
+<section class="panel">
+ <h2>Apify connection</h2>
+ <label>Apify API token</label>
+ <input id="token" type="password" placeholder="Paste your Apify API token" autocomplete="off">
+ <div class="grid2">
+  <div><label>Target country</label><input id="country" value="United States" readonly></div>
+  <div><label>Initial collection target</label><input id="target" type="number" value="1000" min="1" max="10000"></div>
+ </div>
+ <div class="small">Actor: deepmine/maps-scraper · Search source: Google Maps business listings · Email source: publicly listed business websites.</div>
+ <p class="note">Security: this standalone page sends your token from your browser to Apify. Do not publish it online or share the file. For a public/shared app, put the token on a backend. Keep your token private.</p>
+</section>
 
-    <h2>Find Business Leads</h2>
-
-    <label>Apify API Token</label>
-    <input type="password" id="apiToken" placeholder="Paste your Apify API token">
-
-    <label>Target Location</label>
-    <input type="text" id="location" value="United States">
-
-    <label>Business Category</label>
-    <select id="category">
-        <option value="restaurant">Restaurants</option>
-        <option value="cafe">Cafes</option>
-        <option value="hotel">Hotels</option>
-        <option value="clothing store">Clothing stores</option>
-        <option value="real estate agency">Real estate agencies</option>
-        <option value="salon">Hair salons</option>
-        <option value="barber shop">Barbershops</option>
-        <option value="jewelry store">Jewelry stores</option>
-        <option value="dentist">Dental clinics</option>
-        <option value="gym">Gyms</option>
-        <option value="car dealership">Car dealerships</option>
-        <option value="plumber">Plumbers</option>
-        <option value="construction company">Construction companies</option>
-        <option value="marketing agency">Marketing agencies</option>
-        <option value="bakery">Bakeries</option>
-        <option value="furniture store">Furniture stores</option>
-        <option value="photography studio">Photography studios</option>
-        <option value="all businesses">All businesses</option>
-    </select>
-
-    <label>Number of New Leads Wanted</label>
-    <input type="number" id="limit" value="50" min="1" max="500">
-
-    <button class="primary" id="searchBtn" onclick="findLeads()">
-        FIND NEW BUSINESS LEADS
-    </button>
-
-    <div class="progress" id="progress">
-        <div class="progress-bar"></div>
-    </div>
-
-    <div class="status" id="status">Ready to find new leads.</div>
-
-    <p class="warning">
-        Your Apify token is used directly in this browser. Do not publish this page
-        with your token embedded in the code. For a public website, use a backend
-        to protect your API token.
-    </p>
-
-</div>
+<section class="panel">
+ <h2>Choose who to find</h2>
+ <div class="tabs">
+  <button class="tab active" id="bothTab" onclick="setMode('both')">BOTH AUDIENCES</button>
+  <button class="tab" id="businessTab" onclick="setMode('business')">BUSINESSES</button>
+  <button class="tab" id="proTab" onclick="setMode('professional')">PROFESSIONALS</button>
+ </div>
+ <div class="pills">
+  <span class="pill"><b>Tier 1</b> strongest fit</span>
+  <span class="pill">Public business emails only</span>
+  <span class="pill">USA-wide search</span>
+ </div>
+ <label>Search intensity</label>
+ <select id="intensity">
+  <option value="balanced">Balanced — recommended</option>
+  <option value="focused">Focused — strongest-fit categories</option>
+  <option value="expanded">Expanded — broader prospect pool</option>
+ </select>
+ <label>Maximum places to ask Apify for per search term</label>
+ <select id="perTerm">
+  <option value="40">40 — lighter test</option>
+  <option value="75" selected>75 — balanced</option>
+  <option value="120">120 — broader collection</option>
+ </select>
+ <button class="primary" id="startBtn" onclick="startMining()">FIND QUALIFIED US LEADS</button>
+ <div class="progress" id="progress"><div class="bar"></div></div>
+ <div class="status" id="status">Ready. Select an audience and start searching.</div>
+ <p class="note">The 1,000 figure is a collection goal, not a promise that 1,000 valid emails exist. Results depend on public listings, website contact pages, actor limits and your Apify account. This Maps actor finds business listings and professionals operating through public business profiles; it does not comprehensively find individual people who have no business listing.</p>
+</section>
 
 <div class="stats">
-
-    <div class="stat">
-        <div class="stat-number" id="businessCount">0</div>
-        <div class="stat-label">New Businesses</div>
-    </div>
-
-    <div class="stat">
-        <div class="stat-number" id="emailCount">0</div>
-        <div class="stat-label">Unique Emails</div>
-    </div>
-
-    <div class="stat">
-        <div class="stat-number" id="websiteCount">0</div>
-        <div class="stat-label">Websites</div>
-    </div>
-
-    <div class="stat">
-        <div class="stat-number" id="savedCount">0</div>
-        <div class="stat-label">Saved Leads</div>
-    </div>
-
+ <div class="stat"><div class="number" id="newCount">0</div><div class="stat-label">New qualified leads</div></div>
+ <div class="stat"><div class="number" id="emailCount">0</div><div class="stat-label">Unique emails in this run</div></div>
+ <div class="stat"><div class="number" id="siteCount">0</div><div class="stat-label">With websites</div></div>
+ <div class="stat"><div class="number" id="savedCount">0</div><div class="stat-label">Saved leads</div></div>
 </div>
 
-<div class="panel">
+<section class="panel">
+ <h2>New leads</h2>
+ <div class="toolbar">
+  <button class="secondary" onclick="copyNewEmails()">COPY NEW EMAILS</button>
+  <button class="secondary" onclick="exportCSV(newLeads,'buyer-psychology-new-leads.csv')">DOWNLOAD NEW CSV</button>
+ </div>
+ <div id="results"><div class="empty">Your new qualified prospects will appear here.</div></div>
+</section>
 
-    <h2>New Leads</h2>
-
-    <div class="toolbar">
-        <button class="secondary" onclick="copyEmails()">COPY EMAILS</button>
-        <button class="secondary" onclick="downloadNewCSV()">DOWNLOAD NEW CSV</button>
-    </div>
-
-    <div id="results">
-        <div class="empty">Your newly discovered leads will appear here.</div>
-    </div>
-
-</div>
-
-<div class="panel">
-
-    <h2>Your Saved Collection</h2>
-
-    <p class="status">
-        These are the leads already collected in this browser.
-        Future searches will skip matching businesses and emails.
-    </p>
-
-    <div class="toolbar">
-        <button class="secondary" onclick="downloadSavedCSV()">EXPORT ALL SAVED</button>
-        <button class="danger" onclick="clearSavedLeads()">CLEAR SAVED LEADS</button>
-    </div>
-
-</div>
-
+<section class="panel">
+ <h2>Saved collection</h2>
+ <p class="small">Saved in this browser. Previously collected businesses and emails are skipped in future searches on this device/browser.</p>
+ <div class="toolbar">
+  <button class="secondary" onclick="exportCSV(savedLeads,'buyer-psychology-all-saved-leads.csv')">EXPORT ALL SAVED CSV</button>
+  <button class="secondary" onclick="exportCSV(savedLeads.filter(x=>x.audience==='business'),'buyer-psychology-businesses.csv')">EXPORT BUSINESSES</button>
+  <button class="secondary" onclick="exportCSV(savedLeads.filter(x=>x.audience==='professional'),'buyer-psychology-professionals.csv')">EXPORT PROFESSIONALS</button>
+  <button class="danger" onclick="clearSaved()">CLEAR SAVED LEADS</button>
+ </div>
+ <div class="small" id="savedInfo">No saved leads yet.</div>
+</section>
 </div>
 
 <script>
-const STORAGE_KEY = "postira_saved_leads_v2";
+const STORE_KEY='buyer_psychology_saved_leads_v1';
+const $=id=>document.getElementById(id);
+let savedLeads=[],newLeads=[],mode='both',isRunning=false;
+const TERMS={
+ business:{
+  focused:['digital marketing agency','advertising agency','marketing agency','ecommerce company','sales consulting firm','business consulting firm'],
+  balanced:['digital marketing agency','advertising agency','marketing agency','ecommerce company','sales consulting firm','business consulting firm','branding agency','lead generation agency','copywriting agency','business development service'],
+  expanded:['digital marketing agency','advertising agency','marketing agency','ecommerce company','sales consulting firm','business consulting firm','branding agency','lead generation agency','copywriting agency','business development service','public relations agency','online marketing company','growth marketing agency','conversion rate optimization agency',' Shopify agency','Amazon marketing agency']
+ },
+ professional:{
+  focused:['business coach','marketing consultant','sales consultant','copywriter','business consultant'],
+  balanced:['business coach','marketing consultant','sales consultant','copywriter','business consultant','marketing strategist','sales trainer','ecommerce consultant','brand strategist','digital marketing consultant'],
+  expanded:['business coach','marketing consultant','sales consultant','copywriter','business consultant','marketing strategist','sales trainer','ecommerce consultant','brand strategist','digital marketing consultant','business growth consultant','conversion optimization consultant','entrepreneur coach','advertising consultant','small business consultant']
+ }
+};
 
-let leads = [];
-let savedLeads = [];
-
-const $ = id => document.getElementById(id);
-
-
-// ------------------------------
-// LOAD SAVED LEADS
-// ------------------------------
-
-function loadSavedLeads() {
-    try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        savedLeads = stored ? JSON.parse(stored) : [];
-
-        if (!Array.isArray(savedLeads)) {
-            savedLeads = [];
-        }
-    } catch (error) {
-        savedLeads = [];
-        setStatus("Could not read saved leads from browser storage.");
+function setMode(next){
+ mode=next;
+ ['bothTab','businessTab','proTab'].forEach(id=>$(id).classList.remove('active'));
+ $(next==='both'?'bothTab':next==='business'?'businessTab':'proTab').classList.add('active');
+}
+function loadSaved(){
+ try{const x=JSON.parse(localStorage.getItem(STORE_KEY)||'[]');savedLeads=Array.isArray(x)?x:[]}
+ catch(e){savedLeads=[];setStatus('Could not read saved leads. Exported backups may be needed.')}
+ updateStats();
+}
+function persist(){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(savedLeads));updateStats();return true}
+ catch(e){setStatus('Browser storage is full. Export your CSV backup and consider moving saved leads to a database.');updateStats();return false}
+}
+function cleanDomain(url){
+ if(!url)return '';
+ try{return new URL(/^https?:\/\//i.test(url)?url:'https://'+url).hostname.toLowerCase().replace(/^www\./,'')}
+ catch(e){return ''}
+}
+function cleanName(s){return String(s||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'')}
+function identity(x){
+ const d=cleanDomain(x.website);
+ if(d)return 'domain:'+d;
+ const place=x.placeId||'';
+ if(place)return 'place:'+place;
+ return 'name:'+cleanName(x.name)+'|'+cleanName(x.address);
+}
+function emailList(item){
+ let raw=[];
+ if(Array.isArray(item.emails))raw.push(...item.emails);
+ if(typeof item.email==='string')raw.push(item.email);
+ // Scan only the actor's business listing fields; do not crawl arbitrary personal data.
+ const valid=raw.map(v=>String(v).trim().toLowerCase()).filter(v=>/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(v));
+ return [...new Set(valid)].filter(e=>!/(no-?reply|donotreply|example\.|sentry|wixpress)/i.test(e));
+}
+function audienceFor(item){
+ const s=((item.searchString||'')+' '+(item.categoryName||'')+' '+(item.title||'')).toLowerCase();
+ const professional=/coach|consult|copywrit|strategist|trainer|advisor/.test(s);
+ return professional?'professional':'business';
+}
+function scoreLead(item,email,audience){
+ const text=((item.searchString||'')+' '+(item.categoryName||'')+' '+(item.title||'')).toLowerCase();
+ let score=35;
+ if(/marketing|advertis|sales|business coach|business consult|copywrit|ecommerce|e-commerce|branding|lead generation|growth|conversion/.test(text))score+=25;
+ if(/marketing|sales|business|growth|ecommerce|copywrit|advertis/.test(text))score+=10;
+ if(item.website)score+=12;
+ if(item.emails&&item.emails.length)score+=10;
+ if(email&&cleanDomain(item.website)===email.split('@')[1])score+=8;
+ if(/gmail\.com|yahoo\.com|hotmail\.com|outlook\.com/.test(email))score-=8;
+ if(item.permanentlyClosed||item.temporarilyClosed)score-=40;
+ return Math.max(0,Math.min(100,score));
+}
+function normalize(item){
+ const name=item.title||item.name||item.businessName||'Unknown business';
+ const website=item.website||'';
+ const emails=emailList(item);
+ if(!emails.length)return [];
+ const audience=audienceFor(item);
+ return emails.map(email=>({
+  name,email,website,domain:item.domain||cleanDomain(website),
+  phone:item.phone||'',address:item.address||'',category:item.categoryName||item.searchString||'',
+  searchTerm:item.searchString||'',audience,placeId:item.placeId||'',mapsUrl:item.url||'',
+  contactPage:item.contactPageUrl||'',score:scoreLead(item,email,audience),
+  quality:scoreLead(item,email,audience)>=75?'High':scoreLead(item,email,audience)>=55?'Medium':'Low',
+  savedAt:new Date().toISOString(),source:'Apify Maps Scraper'
+ }));
+}
+function isDuplicate(lead,collection){
+ const id=identity(lead),email=(lead.email||'').toLowerCase();
+ return collection.some(old=>identity(old)===id||(email&&old.email.toLowerCase()===email));
+}
+function termsForRun(){
+ const intensity=$('intensity').value;
+ let terms=[];
+ if(mode==='both'||mode==='business')terms.push(...TERMS.business[intensity]);
+ if(mode==='both'||mode==='professional')terms.push(...TERMS.professional[intensity]);
+ return [...new Set(terms.map(x=>x.trim()).filter(Boolean))];
+}
+function setStatus(s){$('status').textContent=s}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+async function api(url,token,options={}){
+ const response=await fetch(url,{...options,headers:{...(options.headers||{}),'Authorization':'Bearer '+token}});
+ const text=await response.text();
+ let data;try{data=JSON.parse(text)}catch(e){data=text}
+ if(!response.ok)throw new Error((data&&data.error&&data.error.message)||('Apify returned HTTP '+response.status+': '+String(text).slice(0,250)));
+ return data;
+}
+async function runActor(token,input,runNumber,totalRuns){
+ // Async run avoids the 300-second synchronous endpoint timeout.
+ const start=await api('https://api.apify.com/v2/acts/deepmine~maps-scraper/runs?maxItems=1500',token,{
+  method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)
+ });
+ const run=start.data||start;
+ const runId=run.id;
+ if(!runId)throw new Error('Apify did not return a run ID.');
+ let status=run.status;
+ let latest=run;
+ while(status==='READY'||status==='RUNNING'){
+  setStatus('Apify search '+runNumber+' of '+totalRuns+' is running. Status: '+status+'.\nFound '+newLeads.length+' new qualified leads so far. Keep this page open.');
+  await sleep(5000);
+  const check=await api('https://api.apify.com/v2/actor-runs/'+encodeURIComponent(runId),token);
+  latest=check.data||check;status=latest.status;
+ }
+ if(status!=='SUCCEEDED')throw new Error('Apify run '+status+'. Check the run in your Apify console for details.');
+ const datasetId=latest.defaultDatasetId;
+ if(!datasetId)throw new Error('Apify run finished but no dataset was returned.');
+ const items=await api('https://api.apify.com/v2/datasets/'+encodeURIComponent(datasetId)+'/items?clean=true&format=json&limit=10000',token);
+ return Array.isArray(items)?items:[];
+}
+async function startMining(){
+ if(isRunning)return;
+ const token=$('token').value.trim(),target=Number($('target').value),perTerm=Number($('perTerm').value);
+ if(!token){alert('Paste your Apify API token first.');return}
+ if(!Number.isInteger(target)||target<1||target>10000){alert('Choose a target between 1 and 10,000.');return}
+ isRunning=true;$('startBtn').disabled=true;$('startBtn').textContent='MINING...';$('progress').style.display='block';
+ newLeads=[];renderNew();updateStats();
+ const terms=termsForRun();
+ const batchSize=4;
+ const batches=[];for(let i=0;i<terms.length;i+=batchSize)batches.push(terms.slice(i,i+batchSize));
+ let rawTotal=0,withEmail=0,duplicates=0;
+ try{
+  for(let i=0;i<batches.length&&newLeads.length<target;i++){
+   const searchStringsArray=batches[i];
+   const input={
+    searchStringsArray,locationQuery:'United States',
+    maxCrawledPlacesPerSearch:perTerm,language:'en',
+    scrapeContacts:true,website:'withWebsite',skipClosedPlaces:true,
+    scrapePlaceDetailPage:false,maxReviews:0
+   };
+   setStatus('Starting Apify batch '+(i+1)+' of '+batches.length+'.\nSearch terms: '+searchStringsArray.join(', '));
+   const data=await runActor(token,input,i+1,batches.length);
+   rawTotal+=data.length;
+   for(const item of data){
+    const normalized=normalize(item);
+    if(normalized.length)withEmail++;
+    for(const lead of normalized){
+     if(newLeads.length>=target)break;
+     if(isDuplicate(lead,savedLeads)||isDuplicate(lead,newLeads)){duplicates++;continue}
+     newLeads.push(lead);
     }
-
-    updateStats();
+    renderNew();updateStats();
+   }
+   setStatus('Batch '+(i+1)+' of '+batches.length+' completed.\nPlaces returned: '+rawTotal+'\nListings with public emails: '+withEmail+'\nDuplicates skipped: '+duplicates+'\nNew unique email leads: '+newLeads.length+' / '+target);
+  }
+  savedLeads.push(...newLeads);
+  const ok=persist();
+  renderNew();updateStats();
+  setStatus('Collection finished.\nNew qualified leads saved: '+newLeads.length+'\nUnique public email leads: '+newLeads.length+'\nPlaces returned: '+rawTotal+'\nListings containing emails: '+withEmail+'\nDuplicates skipped: '+duplicates+'\n'+(newLeads.length>=target?'Your target was reached.': 'The search terms were exhausted before reaching your target. Try Expanded search or increase places per term.')+'\n'+(ok?'Saved in this browser.':'Storage is full — export your CSV immediately.'));
+ }catch(err){
+  console.error(err);
+  // Preserve any leads already collected even if a later batch fails.
+  if(newLeads.length){savedLeads.push(...newLeads);persist();renderNew()}
+  setStatus('Mining stopped: '+err.message+'\n'+(newLeads.length?'Already collected leads were saved. Export a backup.':'No new leads were saved.'));
+ }finally{
+  isRunning=false;$('startBtn').disabled=false;$('startBtn').textContent='FIND QUALIFIED US LEADS';$('progress').style.display='none';
+ }
 }
-
-
-// ------------------------------
-// SAVE LEADS
-// ------------------------------
-
-function persistSavedLeads() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(savedLeads)
-        );
-
-        updateStats();
-        return true;
-
-    } catch (error) {
-        setStatus(
-            "Storage error: your browser could not save all leads. Export your CSV to keep a backup."
-        );
-        updateStats();
-        return false;
-    }
+function renderNew(){
+ const root=$('results');root.innerHTML='';
+ if(!newLeads.length){root.innerHTML='<div class="empty">No new qualified prospects yet.</div>';return}
+ newLeads.forEach((lead,i)=>{
+  const card=document.createElement('div');card.className='lead';
+  const top=document.createElement('div');top.className='lead-top';
+  const title=document.createElement('h3');title.textContent=(i+1)+'. '+lead.name;top.appendChild(title);
+  const score=document.createElement('span');score.className='score';score.textContent=lead.quality+' · '+lead.score+'/100';top.appendChild(score);card.appendChild(top);
+  addLine(card,'Email',lead.email);addLine(card,'Audience',lead.audience==='professional'?'Professional':'Business');
+  addLine(card,'Category',lead.category);addLine(card,'Phone',lead.phone);addLine(card,'Address',lead.address);
+  if(lead.website){const p=document.createElement('p');p.append('Website: ');const a=document.createElement('a');a.href=/^https?:\/\//i.test(lead.website)?lead.website:'https://'+lead.website;a.target='_blank';a.rel='noopener noreferrer';a.textContent=lead.website;p.appendChild(a);card.appendChild(p)}
+  if(lead.contactPage){const p=document.createElement('p');p.append('Contact page: ');const a=document.createElement('a');a.href=lead.contactPage;a.target='_blank';a.rel='noopener noreferrer';a.textContent=lead.contactPage;p.appendChild(a);card.appendChild(p)}
+  const actions=document.createElement('div');actions.className='actions';
+  const copy=document.createElement('button');copy.className='secondary';copy.textContent='COPY EMAIL';copy.onclick=()=>copyText(lead.email);actions.appendChild(copy);
+  if(lead.mapsUrl){const view=document.createElement('button');view.className='secondary';view.textContent='VIEW LISTING';view.onclick=()=>window.open(lead.mapsUrl,'_blank','noopener');actions.appendChild(view)}
+  card.appendChild(actions);root.appendChild(card);
+ });
 }
-
-
-// ------------------------------
-// BUSINESS IDENTITY
-// ------------------------------
-
-function cleanName(name) {
-    return String(name || "")
-        .toLowerCase()
-        .replace(/&/g, "and")
-        .replace(/[^a-z0-9]/g, "");
+function addLine(card,label,value){if(!value)return;const p=document.createElement('p');p.textContent=label+': '+value;card.appendChild(p)}
+function updateStats(){
+ $('newCount').textContent=newLeads.length;
+ $('emailCount').textContent=new Set(newLeads.map(x=>x.email.toLowerCase())).size;
+ $('siteCount').textContent=new Set(newLeads.filter(x=>x.website).map(x=>x.domain||x.website)).size;
+ $('savedCount').textContent=savedLeads.length;
+ $('savedInfo').textContent=savedLeads.length+' saved email leads · '+new Set(savedLeads.map(x=>identity(x))).size+' business identities';
 }
-
-
-function cleanDomain(url) {
-    if (!url) return "";
-
-    try {
-        let parsed = new URL(
-            url.startsWith("http") ? url : "https://" + url
-        );
-
-        return parsed.hostname
-            .toLowerCase()
-            .replace(/^www\./, "");
-
-    } catch {
-        return "";
-    }
+async function copyText(s){
+ try{await navigator.clipboard.writeText(s)}catch(e){const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
 }
-
-
-function getIdentity(lead) {
-    const domain = cleanDomain(lead.website);
-
-    // Prefer a website domain when available.
-    if (domain) {
-        return "domain:" + domain;
-    }
-
-    // Otherwise use the normalized business name.
-    return "name:" + cleanName(lead.name);
+function copyNewEmails(){
+ if(!newLeads.length){alert('No new emails to copy.');return}
+ copyText([...new Set(newLeads.map(x=>x.email))].join('\n'));alert('New unique email addresses copied.');
 }
-
-
-function isDuplicate(lead, collection) {
-    const identity = getIdentity(lead);
-    const email = String(lead.email || "").toLowerCase();
-
-    return collection.some(old => {
-        const oldEmail = String(old.email || "").toLowerCase();
-
-        return (
-            getIdentity(old) === identity ||
-            (email && oldEmail === email)
-        );
-    });
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function exportCSV(rows,filename){
+ if(!rows.length){alert('There are no leads to export.');return}
+ const headers=['Business / Professional','Email','Audience','Quality','Score','Category','Search term','Website','Domain','Phone','Address','Contact page','Maps listing','Saved at','Source'];
+ const data=rows.map(x=>[x.name,x.email,x.audience,x.quality,x.score,x.category,x.searchTerm,x.website,x.domain,x.phone,x.address,x.contactPage,x.mapsUrl,x.savedAt,x.source]);
+ const csv=[headers,...data].map(r=>r.map(csvCell).join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
-
-// ------------------------------
-// EMAIL EXTRACTION
-// ------------------------------
-
-function extractEmails(data) {
-    const found = new Set();
-
-    function scan(value) {
-        if (typeof value === "string") {
-
-            const matches = value.match(
-                /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g
-            );
-
-            if (matches) {
-                matches.forEach(email => {
-                    found.add(email.toLowerCase());
-                });
-            }
-
-        } else if (Array.isArray(value)) {
-
-            value.forEach(scan);
-
-        } else if (value && typeof value === "object") {
-
-            Object.values(value).forEach(scan);
-        }
-    }
-
-    scan(data);
-
-    return [...found];
+function clearSaved(){
+ if(!confirm('Delete every saved lead from this browser? Export a CSV backup first if you may need them.'))return;
+ savedLeads=[];persist();setStatus('Saved collection cleared from this browser.');
 }
-
-
-// ------------------------------
-// GET EMAIL PREFERENCE
-// ------------------------------
-
-function chooseBestEmail(emails, website) {
-    if (!emails.length) return "";
-
-    const domain = cleanDomain(website);
-
-    const preferred = [
-        "info@",
-        "contact@",
-        "hello@",
-        "sales@",
-        "office@",
-        "marketing@"
-    ];
-
-    emails.sort((a, b) => {
-
-        function score(email) {
-            let points = 0;
-
-            if (domain && email.endsWith("@" + domain)) {
-                points += 100;
-            }
-
-            const prefix = email.split("@")[0] + "@";
-
-            const index = preferred.indexOf(prefix);
-
-            if (index !== -1) {
-                points += 30 - index;
-            }
-
-            if (/noreply|no-reply|donotreply/.test(email)) {
-                points -= 100;
-            }
-
-            return points;
-        }
-
-        return score(b) - score(a);
-    });
-
-    return emails[0];
-}
-
-
-// ------------------------------
-// NORMALIZE BUSINESS
-// ------------------------------
-
-function normalizeBusiness(item, category) {
-
-    const name =
-        item.title ||
-        item.name ||
-        item.businessName ||
-        item.companyName ||
-        "Unknown Business";
-
-    const website =
-        item.website ||
-        item.web ||
-        item.url ||
-        item.site ||
-        "";
-
-    const emails = extractEmails(item);
-
-    const email = chooseBestEmail(emails, website);
-
-    if (!email) return null;
-
-    return {
-        name: name,
-        email: email,
-        website: website,
-        phone: item.phone || item.phoneNumber || "",
-        address: item.address || item.fullAddress || "",
-        category: category,
-        savedAt: new Date().toISOString()
-    };
-}
-
-
-// ------------------------------
-// SEARCH BUSINESSES
-// ------------------------------
-
-async function findLeads() {
-
-    const token = $("apiToken").value.trim();
-    const location = $("location").value.trim();
-    const category = $("category").value;
-    const requested = Number($("limit").value);
-
-    if (!token) {
-        alert("Please enter your Apify API token.");
-        return;
-    }
-
-    if (!location) {
-        alert("Please enter a location.");
-        return;
-    }
-
-    if (!requested || requested < 1 || requested > 500) {
-        alert("Enter a number between 1 and 500.");
-        return;
-    }
-
-    $("searchBtn").disabled = true;
-    $("searchBtn").textContent = "SEARCHING...";
-    $("progress").style.display = "block";
-
-    leads = [];
-    renderLeads();
-    updateStats();
-
-    setStatus(
-        "Searching for " + category +
-        " businesses in " + location +
-        ". Please wait..."
-    );
-
-    try {
-
-        // Fetch extra results to account for businesses without emails
-        // and businesses already saved.
-        const crawlLimit = Math.min(requested * 5, 500);
-
-        const endpoint =
-            "https://api.apify.com/v2/acts/deepmine~google-maps-crawler/run-sync-get-dataset-items";
-
-        const response = await fetch(endpoint, {
-
-            method: "POST",
-
-            headers: {
-                "Authorization": "Bearer " + token,
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-
-                searchStringsArray: [category],
-
-                locationQuery: location,
-
-                maxCrawledPlacesPerSearch: crawlLimit,
-
-                language: "en",
-
-                scrapeContacts: true
-
-            })
-        });
-
-        if (!response.ok) {
-
-            const errorText = await response.text();
-
-            throw new Error(
-                "Apify error (" + response.status + "): " +
-                errorText.slice(0, 500)
-            );
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data)) {
-            throw new Error("Unexpected Apify response. Expected a list of businesses.");
-        }
-
-        setStatus(
-            "Apify returned " + data.length +
-            " businesses. Checking emails and removing duplicates..."
-        );
-
-        const currentSearch = [];
-
-        for (const item of data) {
-
-            const business = normalizeBusiness(item, category);
-
-            if (!business) continue;
-
-            // Skip businesses already collected in earlier searches.
-            if (isDuplicate(business, savedLeads)) continue;
-
-            // Also skip duplicates within this search.
-            if (isDuplicate(business, currentSearch)) continue;
-
-            currentSearch.push(business);
-
-            if (currentSearch.length >= requested) break;
-        }
-
-        leads = currentSearch;
-
-        // Save every newly collected lead.
-        savedLeads.push(...leads);
-
-        const savedSuccessfully = persistSavedLeads();
-
-        renderLeads();
-        updateStats();
-
-        if (leads.length) {
-
-            setStatus(
-                "Finished! Found " + leads.length +
-                " new businesses with email addresses.\n" +
-                (savedSuccessfully
-                    ? "Your new leads have been saved in this browser."
-                    : "Some leads may not have been saved. Export a CSV backup.")
-            );
-
-        } else {
-
-            setStatus(
-                "Search completed, but no new businesses with email addresses were found. Try another category or location."
-            );
-        }
-
-    } catch (error) {
-
-        console.error(error);
-
-        setStatus("Error: " + error.message);
-
-    } finally {
-
-        $("searchBtn").disabled = false;
-        $("searchBtn").textContent = "FIND NEW BUSINESS LEADS";
-        $("progress").style.display = "none";
-    }
-}
-
-
-// ------------------------------
-// DISPLAY LEADS
-// ------------------------------
-
-function renderLeads() {
-
-    const container = $("results");
-
-    if (!leads.length) {
-
-        container.innerHTML =
-            '<div class="empty">No new leads to display.</div>';
-
-        return;
-    }
-
-    container.innerHTML = "";
-
-    leads.forEach((lead, index) => {
-
-        const card = document.createElement("div");
-        card.className = "lead";
-
-        const title = document.createElement("h3");
-        title.textContent = (index + 1) + ". " + lead.name;
-        card.appendChild(title);
-
-        function addText(label, value) {
-            if (!value) return;
-
-            const p = document.createElement("p");
-            p.textContent = label + ": " + value;
-            card.appendChild(p);
-        }
-
-        addText("Email", lead.email);
-        addText("Phone", lead.phone);
-        addText("Address", lead.address);
-
-        if (lead.website) {
-
-            const p = document.createElement("p");
-            p.textContent = "Website: ";
-
-            const link = document.createElement("a");
-
-            link.href = lead.website.startsWith("http")
-                ? lead.website
-                : "https://" + lead.website;
-
-            link.textContent = lead.website;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-
-            p.appendChild(link);
-            card.appendChild(p);
-        }
-
-        const actions = document.createElement("div");
-        actions.className = "lead-actions";
-
-        const copyButton = document.createElement("button");
-        copyButton.className = "secondary";
-        copyButton.textContent = "COPY EMAIL";
-
-        copyButton.onclick = () => {
-            copyText(lead.email);
-            copyButton.textContent = "COPIED!";
-        };
-
-        actions.appendChild(copyButton);
-        card.appendChild(actions);
-
-        container.appendChild(card);
-    });
-}
-
-
-// ------------------------------
-// STATISTICS
-// ------------------------------
-
-function updateStats() {
-
-    $("businessCount").textContent = leads.length;
-
-    $("emailCount").textContent =
-        new Set(leads.map(x => x.email.toLowerCase())).size;
-
-    $("websiteCount").textContent =
-        leads.filter(x => x.website).length;
-
-    $("savedCount").textContent = savedLeads.length;
-}
-
-
-// ------------------------------
-// COPY EMAILS
-// ------------------------------
-
-async function copyText(text) {
-
-    try {
-
-        await navigator.clipboard.writeText(text);
-
-    } catch {
-
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        textarea.remove();
-    }
-}
-
-
-function copyEmails() {
-
-    if (!leads.length) {
-        alert("There are no new emails to copy.");
-        return;
-    }
-
-    const emails = leads.map(x => x.email).join("\n");
-
-    copyText(emails);
-
-    alert("New email addresses copied!");
-}
-
-
-// ------------------------------
-// CSV EXPORT
-// ------------------------------
-
-function escapeCSV(value) {
-
-    const text = String(value || "");
-
-    return '"' + text.replace(/"/g, '""') + '"';
-}
-
-
-function downloadCSV(collection, filename) {
-
-    if (!collection.length) {
-        alert("There are no leads to export.");
-        return;
-    }
-
-    const headers = [
-        "Business",
-        "Email",
-        "Website",
-        "Phone",
-        "Address",
-        "Category",
-        "Saved At"
-    ];
-
-    const rows = collection.map(lead => [
-
-        lead.name,
-        lead.email,
-        lead.website,
-        lead.phone,
-        lead.address,
-        lead.category,
-        lead.savedAt
-
-    ]);
-
-    const csv = [
-        headers,
-        ...rows
-    ].map(row =>
-        row.map(escapeCSV).join(",")
-    ).join("\n");
-
-    const blob = new Blob(
-        ["\uFEFF" + csv],
-        { type: "text/csv;charset=utf-8;" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    link.click();
-
-    URL.revokeObjectURL(url);
-}
-
-
-function downloadNewCSV() {
-    downloadCSV(leads, "postira-new-leads.csv");
-}
-
-
-function downloadSavedCSV() {
-    downloadCSV(savedLeads, "postira-all-saved-leads.csv");
-}
-
-
-// ------------------------------
-// CLEAR SAVED COLLECTION
-// ------------------------------
-
-function clearSavedLeads() {
-
-    if (!confirm(
-        "Are you sure you want to delete ALL saved leads from this browser? This cannot be undone."
-    )) {
-        return;
-    }
-
-    savedLeads = [];
-
-    persistSavedLeads();
-
-    setStatus("Your browser's saved lead collection has been cleared.");
-}
-
-
-// ------------------------------
-// STATUS
-// ------------------------------
-
-function setStatus(message) {
-    $("status").textContent = message;
-}
-
-
-// ------------------------------
-// STARTUP
-// ------------------------------
-
-loadSavedLeads();
-
+loadSaved();
 </script>
-
 </body>
 </html>
